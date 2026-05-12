@@ -65,7 +65,7 @@ public class OracleTypeConverterTest {
         Column column = converter.convert(typeDefine);
 
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(38, 18), column.getDataType());
+        Assertions.assertEquals(new DecimalType(38 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, 18 // TODO: Consider extracting as named constant), column.getDataType());
         Assertions.assertEquals(typeDefine.getColumnType(), column.getSourceType());
 
         typeDefine =

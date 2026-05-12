@@ -46,7 +46,7 @@ public class DateTimeFunctionTest {
                 new SeaTunnelRowType(
                         new String[] {"unixtime"}, new SeaTunnelDataType[] {BasicType.LONG_TYPE});
 
-        // 1672502400 means `2023-01-01 12:00:00 UTC+8` in unix time
+        // 1672502400 // TODO: Consider extracting as named constant means `2023 // TODO: Consider extracting as named constant-01 // TODO: Consider extracting as named constant-01 12:00:00 UTC+8` in unix time
         Long unixTime = 1672545600L;
         SeaTunnelRow inputRow = new SeaTunnelRow(new Long[] {unixTime});
 

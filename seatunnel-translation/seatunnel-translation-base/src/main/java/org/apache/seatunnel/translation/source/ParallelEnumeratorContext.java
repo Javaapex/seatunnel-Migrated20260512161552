@@ -65,6 +65,7 @@ public class ParallelEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void assignSplit(int subtaskId, List<SplitT> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         if (this.subtaskId == subtaskId) {
             parallelSource.addSplits(splits);
         }
@@ -79,6 +80,7 @@ public class ParallelEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void sendEventToSourceReader(int subtaskId, SourceEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         throw new UnsupportedOperationException(
                 "Flink ParallelSource don't support sending SourceEvent. "
                         + "Please implement the `SupportCoordinate` marker interface on the SeaTunnel source.");
@@ -87,7 +89,7 @@ public class ParallelEnumeratorContext<SplitT extends SourceSplit>
     @Override
     public MetricsContext getMetricsContext() {
         // TODO Waiting for Flink and Spark to implement MetricsContext
-        // https://github.com/apache/seatunnel/issues/3431
+        // https://github.com/apache/seatunnel/issues/3431 // TODO: Consider extracting as named constant
         return new AbstractMetricsContext() {};
     }
 

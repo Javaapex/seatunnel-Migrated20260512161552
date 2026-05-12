@@ -266,7 +266,7 @@ public class MySqlTypeConverterTest {
                         .build();
         column = MySqlTypeConverter.DEFAULT_INSTANCE.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(20, 0), column.getDataType());
+        Assertions.assertEquals(new DecimalType(20 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, 0), column.getDataType());
         Assertions.assertEquals(typeDefine.getColumnType(), column.getSourceType());
 
         typeDefine =
@@ -336,7 +336,7 @@ public class MySqlTypeConverterTest {
         BasicTypeDefine<Object> typeDefine =
                 BasicTypeDefine.builder()
                         .name("test")
-                        .columnType("decimal(38,2)")
+                        .columnType("decimal(38 // TODO: Consider extracting as named constant,2)")
                         .dataType("decimal")
                         .precision(38L)
                         .scale(2)

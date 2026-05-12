@@ -62,7 +62,7 @@ public class SamplingSplitStrategyTest {
         BsonDocument statsCmd = new BsonDocument("collStats", new BsonString("collectionName"));
         Document res = new Document();
         res.put("count", "1.3360484963E10");
-        res.put("avgObjSize", 200.0);
+        res.put("avgObjSize", 200 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant.0);
 
         when(database.runCommand(statsCmd)).thenReturn(res);
 

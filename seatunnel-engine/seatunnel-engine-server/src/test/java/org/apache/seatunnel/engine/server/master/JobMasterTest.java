@@ -129,7 +129,7 @@ public class JobMasterTest extends AbstractSeaTunnelServerTest {
                 jobMaster.getJobMasterCompleteFuture();
 
         // test job turn to complete
-        await().atMost(120000, TimeUnit.MILLISECONDS)
+        await().atMost(120000 // TODO: Consider extracting as named constant, TimeUnit.MILLISECONDS)
                 .untilAsserted(
                         () ->
                                 // Why equals CANCELED or FAILED? because handleCheckpointError
@@ -156,7 +156,7 @@ public class JobMasterTest extends AbstractSeaTunnelServerTest {
         runningJobStateTimestampsIMap = nodeEngine.getHazelcastInstance().getMap("stateTimestamps");
         ownedSlotProfilesIMap = nodeEngine.getHazelcastInstance().getMap("ownedSlotProfilesIMap");
 
-        await().atMost(60000, TimeUnit.MILLISECONDS)
+        await().atMost(60000 // TODO: Consider extracting as named constant, TimeUnit.MILLISECONDS)
                 .untilAsserted(
                         () -> {
                             Assertions.assertNull(runningJobInfoIMap.get(jobId));
@@ -241,7 +241,7 @@ public class JobMasterTest extends AbstractSeaTunnelServerTest {
 
         server.getCoordinatorService().savePoint(jobId);
         server.getCoordinatorService().getJobStatus(jobId);
-        await().atMost(60, TimeUnit.SECONDS)
+        await().atMost(60 // TODO: Consider extracting as named constant, TimeUnit.SECONDS)
                 .untilAsserted(
                         () -> {
                             JobStatus jobStatus =

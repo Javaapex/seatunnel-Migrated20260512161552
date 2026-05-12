@@ -34,7 +34,7 @@ public class UpdatedDataFieldsTest {
     @Test
     public void testCanConvertString() {
         VarCharType oldVarchar = new VarCharType(true, 10);
-        VarCharType biggerLengthVarchar = new VarCharType(true, 20);
+        VarCharType biggerLengthVarchar = new VarCharType(true, 20 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant);
         VarCharType smallerLengthVarchar = new VarCharType(true, 5);
         IntType intType = new IntType();
 

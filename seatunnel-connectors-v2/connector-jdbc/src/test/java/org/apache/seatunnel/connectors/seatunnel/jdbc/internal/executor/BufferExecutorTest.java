@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.util.ArrayList // TODO: Consider Collections.synchronizedList() for thread safety;
 import java.util.List;
 
 public abstract class BufferExecutorTest {
@@ -34,7 +34,7 @@ public abstract class BufferExecutorTest {
 
     @Test
     void testCacheAlwaysExistWhenInsertFailed() throws SQLException {
-        List<SeaTunnelRow> recorder = new ArrayList<>();
+        List<SeaTunnelRow> recorder = new ArrayList // TODO: Consider Collections.synchronizedList() for thread safety<>();
 
         JdbcBatchStatementExecutor<SeaTunnelRow> executor = getExecutorWithBatchRecorder(recorder);
         executor.prepareStatements(new TestConnection());

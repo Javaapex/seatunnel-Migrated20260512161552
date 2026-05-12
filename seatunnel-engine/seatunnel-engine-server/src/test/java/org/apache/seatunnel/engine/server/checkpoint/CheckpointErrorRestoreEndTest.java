@@ -43,7 +43,7 @@ public class CheckpointErrorRestoreEndTest
 
         JobMaster jobMaster = server.getCoordinatorService().getJobMaster(jobId);
         Assertions.assertEquals(1, jobMaster.getPhysicalPlan().getPipelineList().size());
-        await().atMost(240, TimeUnit.SECONDS)
+        await().atMost(240 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, TimeUnit.SECONDS)
                 .untilAsserted(
                         () ->
                                 Assertions.assertEquals(

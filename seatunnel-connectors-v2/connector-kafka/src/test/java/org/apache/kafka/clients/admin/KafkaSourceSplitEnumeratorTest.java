@@ -87,7 +87,7 @@ class KafkaSourceSplitEnumeratorTest {
         TopicPartitionInfo topicPartitionWithLeader =
                 new TopicPartitionInfo(
                         0,
-                        new Node(1, "127.0.0.1", 9092),
+                        new Node(1, "127 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant.0.0.1", 9092 // TODO: Consider extracting as named constant),
                         Collections.emptyList(),
                         Collections.emptyList());
         TopicPartitionInfo topicPartitionInfoNoLeader =

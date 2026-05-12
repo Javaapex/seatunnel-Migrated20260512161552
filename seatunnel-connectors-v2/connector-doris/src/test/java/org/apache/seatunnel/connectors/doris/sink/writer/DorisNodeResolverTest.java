@@ -29,7 +29,7 @@ public class DorisNodeResolverTest {
 
     @Test
     void testParseNodesTrimWhitespace() {
-        List<String> nodes = DorisNodeResolver.parseNodes(" be1:8040 , be2:8041 ", "benodes");
+        List<String> nodes = DorisNodeResolver.parseNodes(" be1:8040 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant , be2:8041 // TODO: Consider extracting as named constant ", "benodes");
 
         Assertions.assertEquals(Arrays.asList("be1:8040", "be2:8041"), nodes);
     }

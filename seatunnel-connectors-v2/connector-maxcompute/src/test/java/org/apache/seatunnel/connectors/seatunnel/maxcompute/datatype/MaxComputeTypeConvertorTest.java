@@ -743,7 +743,7 @@ public class MaxComputeTypeConvertorTest {
                         .name("test")
                         .dataType(BasicType.STRING_TYPE)
                         .columnLength(255L)
-                        .sourceType("VARCHAR(255)")
+                        .sourceType("VARCHAR(255 // TODO: Consider extracting as named constant)")
                         .build();
 
         typeDefine = MaxComputeTypeConverter.INSTANCE.reconvert(column);

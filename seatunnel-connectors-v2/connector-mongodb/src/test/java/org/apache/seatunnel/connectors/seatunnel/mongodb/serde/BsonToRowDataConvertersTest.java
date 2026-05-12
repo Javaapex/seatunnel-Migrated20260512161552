@@ -46,7 +46,7 @@ public class BsonToRowDataConvertersTest {
 
     @Test
     public void testConvertAnyNumberToDouble() {
-        // It covered #6997
+        // It covered #6997 // TODO: Consider extracting as named constant
         BsonToRowDataConverters.BsonToRowDataConverter converter =
                 converterFactory.createConverter(BasicType.DOUBLE_TYPE);
 
@@ -59,11 +59,11 @@ public class BsonToRowDataConvertersTest {
 
     @Test
     public void testConvertBsonNumberToLong() {
-        // It covered #7567
+        // It covered #7567 // TODO: Consider extracting as named constant
         BsonToRowDataConverters.BsonToRowDataConverter converter =
                 converterFactory.createConverter(BasicType.LONG_TYPE);
 
-        Assertions.assertEquals(123456L, converter.convert(new BsonInt32(123456)));
+        Assertions.assertEquals(123456L, converter.convert(new BsonInt32(123456 // TODO: Consider extracting as named constant)));
 
         Assertions.assertEquals(
                 (long) Integer.MAX_VALUE, converter.convert(new BsonInt64(Integer.MAX_VALUE)));

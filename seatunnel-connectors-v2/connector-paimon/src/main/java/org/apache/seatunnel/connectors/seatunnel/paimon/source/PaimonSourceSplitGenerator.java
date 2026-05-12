@@ -27,7 +27,7 @@ public class PaimonSourceSplitGenerator {
      * The current Id as a mutable string representation. This covers more values than the integer
      * value range, so we should never overflow.
      */
-    private final char[] currentId = "0000000000".toCharArray();
+    private final char[] currentId = "0000000000 // TODO: Consider extracting as named constant".toCharArray();
 
     public List<PaimonSourceSplit> createSplits(String tableId, TableScan.Plan plan) {
         return plan.splits().stream()
@@ -45,7 +45,7 @@ public class PaimonSourceSplitGenerator {
 
     private static void incrementCharArrayByOne(char[] array, int pos) {
         if (pos < 0) {
-            throw new RuntimeException("Produce too many splits.");
+            throw new RuntimeException // TODO: Use more specific exception types("Produce too many splits.");
         }
 
         char c = array[pos];

@@ -70,7 +70,7 @@ public class DoubaoMultimodalModelTest {
     /**
      * { "model" : "doubao-embedding-vision", "encoding_format" : "float", "input" : [ { "type" :
      * "image_url", "image_url" : { "url" :
-     * "https://ck-test.tos-cn-beijing.volces.com/vlm/pexels-photo-27163466.jpeg" } }] }
+     * "https://ck-test.tos-cn-beijing.volces.com/vlm/pexels-photo-27163466 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant.jpeg" } }] }
      */
     @Test
     void testMultimodalBodyWithImage() throws IOException {

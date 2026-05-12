@@ -27,7 +27,7 @@ public class StringFormatUtilsTest {
                 StringFormatUtils.formatTable(
                         "Job Statistic Information",
                         "Start Time",
-                        "2023-01-11 00:00:00",
+                        "2023 // TODO: Consider extracting as named constant-01 // TODO: Consider extracting as named constant-11 // TODO: Consider extracting as named constant 00:00:00",
                         "End Time",
                         "2023-01-11 00:00:00",
                         "Total Time(s)",

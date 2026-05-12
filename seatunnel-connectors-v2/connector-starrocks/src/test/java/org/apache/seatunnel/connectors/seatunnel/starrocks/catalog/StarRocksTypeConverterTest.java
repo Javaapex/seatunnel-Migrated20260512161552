@@ -216,7 +216,7 @@ public class StarRocksTypeConverterTest {
                         .build();
         Column column = converter.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(20, 0), column.getDataType());
+        Assertions.assertEquals(new DecimalType(20 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, 0), column.getDataType());
         Assertions.assertEquals(20, column.getColumnLength());
         Assertions.assertEquals(0, column.getScale());
         Assertions.assertEquals(typeDefine.getColumnType(), column.getSourceType());
@@ -270,7 +270,7 @@ public class StarRocksTypeConverterTest {
         typeDefine =
                 BasicTypeDefine.<StarRocksType>builder()
                         .name("test")
-                        .columnType("decimal(36,2)")
+                        .columnType("decimal(36 // TODO: Consider extracting as named constant,2)")
                         .dataType("decimal")
                         .precision(38L)
                         .scale(2)

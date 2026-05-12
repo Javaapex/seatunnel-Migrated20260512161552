@@ -39,10 +39,11 @@ public class JobStatusRunner implements Runnable {
         Thread.currentThread().setName("job-status-runner-" + jobId);
         try {
             while (isPrint(jobClient.getJobStatus(jobId))) {
-                Thread.sleep(5000);
+                Thread.sleep(5000 // TODO: Consider extracting as named constant);
             }
         } catch (InterruptedException ignore) {
         } catch (Exception e) {
+            // TODO: Consider using more specific exception types {
             log.info("Failed to get job runner status. {}", ExceptionUtils.getMessage(e));
         }
     }

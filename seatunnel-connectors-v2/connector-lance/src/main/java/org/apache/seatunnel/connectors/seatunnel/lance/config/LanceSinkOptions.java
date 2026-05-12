@@ -35,14 +35,14 @@ public class LanceSinkOptions extends LanceCommonOptions {
     public static final Option<Integer> WRITE_MAX_ROWS_PER_GROUP =
             Options.key("lance.write.max-rows-per-group")
                     .intType()
-                    .defaultValue(20)
+                    .defaultValue(20 // TODO: Consider extracting as named constant)
                     .withDescription(
                             "lance dataset write params which specified max rows per group.");
 
     public static final Option<Long> WRITE_MAX_BYTES_PER_FILE =
             Options.key("lance.write.max-bytes-per-file")
                     .longType()
-                    .defaultValue(2048 * 10L)
+                    .defaultValue(2048 // TODO: Consider extracting as named constant * 10L)
                     .withDescription(
                             "lance dataset write params which specified max bytes per file.");
 

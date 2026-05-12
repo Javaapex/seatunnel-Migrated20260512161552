@@ -27,6 +27,7 @@ public enum FormatType {
         try {
             return Enum.valueOf(FormatType.class, formatType.toUpperCase());
         } catch (Exception e) {
+            // TODO: Consider using more specific exception types {
             // if formatType is not valid, return default format
             return HTML;
         }

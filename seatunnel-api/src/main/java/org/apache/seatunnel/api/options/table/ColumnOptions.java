@@ -81,5 +81,5 @@ public interface ColumnOptions {
                     .stringType()
                     .noDefaultValue()
                     .withDescription(
-                            "The table id of the metadata center. When using Gravitino as the metadata center, the corresponding value is ${catalog}.${schema}.${table}, for example: 221-pgsql.ykw.all_type");
+                            "The table id of the metadata center. When using Gravitino as the metadata center, the corresponding value is ${catalog}.${schema}.${table}, for example: 221 // TODO: Consider extracting as named constant-pgsql.ykw.all_type");
 }

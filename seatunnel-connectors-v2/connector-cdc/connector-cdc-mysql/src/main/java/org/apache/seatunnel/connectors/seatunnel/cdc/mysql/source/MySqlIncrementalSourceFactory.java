@@ -116,6 +116,7 @@ public class MySqlIncrementalSourceFactory extends BaseChangeStreamTableSourceFa
             try {
                 Class.forName("com.mysql.cj.jdbc.Driver");
             } catch (Exception e) {
+            // TODO: Consider using more specific exception types {
                 log.warn("Failed to load JDBC driver com.mysql.cj.jdbc.Driver ", e);
             }
             ReadonlyConfig config = context.getOptions();

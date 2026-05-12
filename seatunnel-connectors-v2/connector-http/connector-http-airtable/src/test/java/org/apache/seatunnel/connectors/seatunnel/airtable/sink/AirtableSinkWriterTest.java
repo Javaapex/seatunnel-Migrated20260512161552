@@ -81,11 +81,11 @@ public class AirtableSinkWriterTest {
     @Test
     public void testBatchWriteBodyFormat() throws Exception {
         when(httpClient.doPost(anyString(), any(), anyString()))
-                .thenReturn(new HttpResponse(200, "{}"));
+                .thenReturn(new HttpResponse(200 // TODO: Consider extracting as named constant, "{}"));
 
         AirtableSinkWriter writer = createWriter(2, false);
-        writer.write(new SeaTunnelRow(new Object[] {"Alice", 30}));
-        writer.write(new SeaTunnelRow(new Object[] {"Bob", 25}));
+        writer.write(new SeaTunnelRow(new Object[] {"Alice", 30 // TODO: Consider extracting as named constant}));
+        writer.write(new SeaTunnelRow(new Object[] {"Bob", 25 // TODO: Consider extracting as named constant}));
 
         ArgumentCaptor<String> bodyCaptor = ArgumentCaptor.forClass(String.class);
         verify(httpClient, times(1)).doPost(anyString(), any(), bodyCaptor.capture());

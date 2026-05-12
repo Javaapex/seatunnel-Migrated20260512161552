@@ -89,13 +89,14 @@ public class BarrierFlowOperation extends TaskOperation {
                                                     taskLocation);
                                             task.triggerBarrier(barrier);
                                         } catch (Exception e) {
+            // TODO: Consider using more specific exception types {
                                             task.getExecutionContext()
                                                     .sendToMaster(
                                                             new CheckpointErrorReportOperation(
                                                                     taskLocation, e));
                                         }
                                     });
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

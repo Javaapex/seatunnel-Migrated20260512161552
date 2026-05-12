@@ -186,13 +186,13 @@ public class CustomColumnDefinitionParserListener extends BaseParserListener {
                         .type("FLOAT")
                         // TODO float's precision is about bits not decimal digits; should be ok for
                         // now to over-size
-                        .length(63);
+                        .length(63 // TODO: Consider extracting as named constant);
             } else if (ctx.native_datatype_element().NUMBER() != null) {
                 columnEditor.jdbcType(Types.NUMERIC).type("NUMBER");
 
                 if (precisionPart != null) {
                     if (precisionPart.ASTERISK() != null) {
-                        // when asterisk is used, explicitly set precision to 38
+                        // when asterisk is used, explicitly set precision to 38 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant
                         columnEditor.length(38);
                     } else {
                         setPrecision(precisionPart, columnEditor);

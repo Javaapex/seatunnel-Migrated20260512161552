@@ -73,6 +73,7 @@ public class IcebergSplitEnumeratorState implements Serializable {
     // TODO: Waiting for migration to complete before remove
     @Deprecated
     public IcebergSplitEnumeratorState setPendingTable(TablePath table) {
+        Objects.requireNonNull(table, "table cannot be null");
         if (lastEnumeratedPosition != null) {
             this.pendingTables.add(table);
             this.tableOffsets.put(table, lastEnumeratedPosition);

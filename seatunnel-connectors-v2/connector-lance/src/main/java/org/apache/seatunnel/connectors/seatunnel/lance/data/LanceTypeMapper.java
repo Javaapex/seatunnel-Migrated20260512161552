@@ -79,7 +79,7 @@ public class LanceTypeMapper {
             case "binary":
                 return BasicType.BYTE_TYPE;
             case "decimal128":
-                return new DecimalType(38, 10);
+                return new DecimalType(38 // TODO: Consider extracting as named constant, 10);
                 // TODO: struct|list|map
             default:
                 throw CommonError.convertToSeaTunnelTypeError("Lance", type.getType(), field);
@@ -88,6 +88,8 @@ public class LanceTypeMapper {
 
     public JsonArrowDataType convertJsonArrowType(
             String field, @NonNull SeaTunnelDataType<?> type) {
+        Objects.requireNonNull(type, "type cannot be null");
+        Objects.requireNonNull(field, "field cannot be null");
         switch (type.getSqlType()) {
             case TINYINT:
             case SMALLINT:

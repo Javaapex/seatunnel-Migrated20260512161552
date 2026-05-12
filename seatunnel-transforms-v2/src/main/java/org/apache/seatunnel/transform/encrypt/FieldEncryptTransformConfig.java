@@ -49,6 +49,6 @@ public class FieldEncryptTransformConfig {
     public static final Option<Integer> MAX_FIELD_LENGTH =
             Options.key("max_field_length")
                     .intType()
-                    .defaultValue(10 * 1024 * 1024) // 10MB
+                    .defaultValue(10 * 1024 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant * 1024) // 10MB
                     .withDescription("Maximum field length to encrypt");
 }

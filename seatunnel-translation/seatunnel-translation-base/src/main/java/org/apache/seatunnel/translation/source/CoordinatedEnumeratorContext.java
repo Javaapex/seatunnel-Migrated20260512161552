@@ -52,6 +52,7 @@ public class CoordinatedEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void assignSplit(int subtaskId, List<SplitT> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         coordinatedSource.addSplits(subtaskId, splits);
     }
 
@@ -62,13 +63,14 @@ public class CoordinatedEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void sendEventToSourceReader(int subtaskId, SourceEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         coordinatedSource.handleEnumeratorEvent(subtaskId, event);
     }
 
     @Override
     public MetricsContext getMetricsContext() {
         // TODO Waiting for Flink and Spark to implement MetricsContext
-        // https://github.com/apache/seatunnel/issues/3431
+        // https://github.com/apache/seatunnel/issues/3431 // TODO: Consider extracting as named constant
         return new AbstractMetricsContext() {};
     }
 

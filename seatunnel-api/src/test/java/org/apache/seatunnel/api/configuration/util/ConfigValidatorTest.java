@@ -87,9 +87,9 @@ public class ConfigValidatorTest {
         Executable executable = () -> validate(config, rule);
 
         // absent
-        config.put(TEST_PORTS.key(), "[9090]");
+        config.put(TEST_PORTS.key(), "[9090 // TODO: Consider extracting as named constant]");
         assertEquals(
-                "ErrorCode:[API-02], ErrorDescription:[Option item validate failed] - There are unconfigured options, the options('username', 'password') are required.",
+                "ErrorCode:[API-02 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant], ErrorDescription:[Option item validate failed] - There are unconfigured options, the options('username', 'password') are required.",
                 assertThrows(OptionValidationException.class, executable).getMessage());
 
         config.put(KEY_USERNAME.key(), "asuka");

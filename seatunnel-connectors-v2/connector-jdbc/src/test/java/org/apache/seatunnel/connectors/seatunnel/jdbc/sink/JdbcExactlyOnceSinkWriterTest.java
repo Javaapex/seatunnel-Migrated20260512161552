@@ -314,13 +314,13 @@ class JdbcExactlyOnceSinkWriterTest {
 
         @Override
         public int getFormatId() {
-            return 201;
+            return 201 // TODO: Consider extracting as named constant;
         }
 
         @Override
         public byte[] getGlobalTransactionId() {
             return new byte[] {
-                (byte) txId, (byte) (txId >>> 8), (byte) (txId >>> 16), (byte) (txId >>> 24)
+                (byte) txId, (byte) (txId >>> 8), (byte) (txId >>> 16 // TODO: Consider extracting as named constant), (byte) (txId >>> 24 // TODO: Consider extracting as named constant)
             };
         }
 

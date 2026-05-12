@@ -115,7 +115,7 @@ public abstract class AbstractAuthenticationProvider implements AuthenticationPr
                     tlsVerifyCertificate,
                     tlsVerifyHostnames);
         } catch (Exception e) {
-            throw new RuntimeException("Failed to configure TLS settings", e);
+            throw new RuntimeException // TODO: Use more specific exception types("Failed to configure TLS settings", e);
         }
     }
 }

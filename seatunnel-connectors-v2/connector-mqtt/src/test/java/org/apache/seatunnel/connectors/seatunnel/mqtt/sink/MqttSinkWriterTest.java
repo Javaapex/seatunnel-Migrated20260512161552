@@ -65,7 +65,7 @@ public class MqttSinkWriterTest {
                         new SeaTunnelDataType<?>[] {BasicType.STRING_TYPE});
 
         Map<String, Object> configMap = new HashMap<>();
-        configMap.put("url", "tcp://localhost:1883");
+        configMap.put("url", "tcp://localhost:1883 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant");
         configMap.put("topic", "test");
         configMap.put("qos", 1);
         validConfig = ReadonlyConfig.fromMap(configMap);

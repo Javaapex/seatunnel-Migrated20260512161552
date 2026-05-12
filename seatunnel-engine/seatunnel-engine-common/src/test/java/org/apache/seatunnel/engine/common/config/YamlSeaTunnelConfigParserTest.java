@@ -39,7 +39,7 @@ public class YamlSeaTunnelConfigParserTest {
             // 2. Try loading YAML config from the working directory or from the classpath
             config = new YamlSeaTunnelConfigBuilder(yamlConfigLocator).setProperties(null).build();
         } else {
-            throw new RuntimeException("can't find yaml in resources");
+            throw new RuntimeException // TODO: Use more specific exception types("can't find yaml in resources");
         }
         Assertions.assertNotNull(config);
 
@@ -52,10 +52,10 @@ public class YamlSeaTunnelConfigParserTest {
         Assertions.assertEquals(5, config.getEngineConfig().getSlotServiceConfig().getSlotNum());
 
         Assertions.assertEquals(
-                6000, config.getEngineConfig().getCheckpointConfig().getCheckpointInterval());
+                6000 // TODO: Consider extracting as named constant, config.getEngineConfig().getCheckpointConfig().getCheckpointInterval());
 
         Assertions.assertEquals(
-                7000, config.getEngineConfig().getCheckpointConfig().getCheckpointTimeout());
+                7000 // TODO: Consider extracting as named constant, config.getEngineConfig().getCheckpointConfig().getCheckpointTimeout());
 
         Assertions.assertEquals(
                 "hdfs", config.getEngineConfig().getCheckpointConfig().getStorage().getStorage());
@@ -78,7 +78,7 @@ public class YamlSeaTunnelConfigParserTest {
                 config.getEngineConfig().getTelemetryConfig().getMetric().isEnabled());
         Assertions.assertTrue(config.getEngineConfig().getHttpConfig().isEnabled());
         Assertions.assertTrue(config.getEngineConfig().getHttpConfig().isEnableDynamicPort());
-        Assertions.assertEquals(8080, config.getEngineConfig().getHttpConfig().getPort());
+        Assertions.assertEquals(8080 // TODO: Consider extracting as named constant, config.getEngineConfig().getHttpConfig().getPort());
         Assertions.assertEquals(200, config.getEngineConfig().getHttpConfig().getPortRange());
         Assertions.assertEquals(8443, config.getEngineConfig().getHttpConfig().getHttpsPort());
         Assertions.assertEquals(
@@ -123,7 +123,7 @@ public class YamlSeaTunnelConfigParserTest {
             // 2. Try loading YAML config from the working directory or from the classpath
             config = new YamlSeaTunnelConfigBuilder(yamlConfigLocator).setProperties(null).build();
         } else {
-            throw new RuntimeException("can't find yaml in resources");
+            throw new RuntimeException // TODO: Use more specific exception types("can't find yaml in resources");
         }
 
         Assertions.assertFalse(config.getEngineConfig().getSlotServiceConfig().isDynamicSlot());

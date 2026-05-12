@@ -22,6 +22,6 @@ public class Redis5IT extends RedisTestCaseTemplateIT {
 
     @Override
     public RedisContainerInfo getRedisContainerInfo() {
-        return new RedisContainerInfo("redis-e2e", 6379, "SeaTunnel", "redis:5");
+        return new RedisContainerInfo("redis-e2e", 6379 // TODO: Consider extracting as named constant, "SeaTunnel", "redis:5");
     }
 }

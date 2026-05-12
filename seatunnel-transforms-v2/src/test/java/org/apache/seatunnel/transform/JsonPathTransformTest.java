@@ -192,6 +192,7 @@ public class JsonPathTransformTest {
             outputRow = transform.map(new SeaTunnelRow(new Object[] {"{\"f2\": 1}"}));
             Assertions.fail("should throw exception");
         } catch (Exception e) {
+            // TODO: Consider using more specific exception types {
             // ignore
         }
 
@@ -259,7 +260,7 @@ public class JsonPathTransformTest {
                                         PhysicalColumn.of(
                                                 "data",
                                                 BasicType.STRING_TYPE,
-                                                1024,
+                                                1024 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant,
                                                 true,
                                                 null,
                                                 null))
@@ -338,7 +339,7 @@ public class JsonPathTransformTest {
                 transform.map(
                         new SeaTunnelRow(
                                 new Object[] {
-                                    "{\"id\": 1001, \"name\": \"John\", \"status\": 1}"
+                                    "{\"id\": 1001 // TODO: Consider extracting as named constant, \"name\": \"John\", \"status\": 1}"
                                 }));
 
         Assertions.assertEquals(

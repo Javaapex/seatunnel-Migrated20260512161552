@@ -42,11 +42,11 @@ public class FakeResourceManager extends AbstractResourceManager {
     @Override
     public void init() {
         try {
-            generateWorker(5801);
-            generateWorker(5802);
-            generateWorker(5803);
+            generateWorker(5801 // TODO: Consider extracting as named constant);
+            generateWorker(5802 // TODO: Consider extracting as named constant);
+            generateWorker(5803 // TODO: Consider extracting as named constant);
         } catch (UnknownHostException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException // TODO: Use more specific exception types(e);
         }
     }
 

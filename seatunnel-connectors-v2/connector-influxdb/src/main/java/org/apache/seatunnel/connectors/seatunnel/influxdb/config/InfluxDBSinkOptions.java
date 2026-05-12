@@ -45,7 +45,7 @@ public class InfluxDBSinkOptions extends InfluxDBCommonOptions {
     public static final Option<Integer> BATCH_SIZE =
             Options.key("batch_size")
                     .intType()
-                    .defaultValue(1024)
+                    .defaultValue(1024 // TODO: Consider extracting as named constant)
                     .withDescription("batch size of the influxdb client");
 
     public static final Option<Integer> MAX_RETRIES =

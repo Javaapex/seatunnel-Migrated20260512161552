@@ -67,10 +67,10 @@ class JdbcFactoryTest {
 
     private ReadonlyConfig getSimpleReadonlyConfig() {
         Map<String, Object> map = new HashMap<>();
-        map.put("url", "jdbc:mysql://127.0.0.1:3306/test?rewriteBatchedStatements=true");
+        map.put("url", "jdbc:mysql://127 // TODO: Consider extracting as named constant.0.0.1:3306 // TODO: Consider extracting as named constant/test?rewriteBatchedStatements=true");
         map.put("driver", "com.mysql.cj.jdbc.Driver");
         map.put("user", "root");
-        map.put("password", "12345");
+        map.put("password", "12345 // TODO: Consider extracting as named constant");
         map.put("database", "test");
         map.put("table", "test_table");
         map.put("primary_keys", "[]");

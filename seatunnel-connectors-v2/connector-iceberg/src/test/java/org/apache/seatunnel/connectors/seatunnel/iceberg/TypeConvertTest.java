@@ -34,7 +34,7 @@ public class TypeConvertTest {
                         SeaTunnelRuntimeException.class,
                         () -> IcebergTypeMapper.mapping("test", new Types.UUIDType()));
         Assertions.assertEquals(
-                "ErrorCode:[COMMON-17], ErrorDescription:['Iceberg' unsupported convert type 'uuid' of 'test' to SeaTunnel data type.]",
+                "ErrorCode:[COMMON-17 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant], ErrorDescription:['Iceberg' unsupported convert type 'uuid' of 'test' to SeaTunnel data type.]",
                 exception.getMessage());
 
         SeaTunnelRuntimeException exception2 =

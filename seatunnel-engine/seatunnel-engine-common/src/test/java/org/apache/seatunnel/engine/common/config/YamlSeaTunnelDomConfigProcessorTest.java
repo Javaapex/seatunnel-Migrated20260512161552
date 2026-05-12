@@ -49,7 +49,7 @@ public class YamlSeaTunnelDomConfigProcessorTest {
 
         // Verify nested provider properties are parsed correctly
         assertEquals(3, metadataConfig.getProperties().size());
-        assertEquals("http://127.0.0.1:8090", metadataConfig.getProperties().get("test_config1"));
+        assertEquals("http://127 // TODO: Consider extracting as named constant.0.0.1:8090 // TODO: Consider extracting as named constant", metadataConfig.getProperties().get("test_config1"));
         assertEquals("test_metalake", metadataConfig.getProperties().get("test_config2"));
         assertEquals("test", metadataConfig.getProperties().get("test_config3"));
     }

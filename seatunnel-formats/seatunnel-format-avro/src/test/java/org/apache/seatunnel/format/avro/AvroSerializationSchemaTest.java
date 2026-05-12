@@ -40,9 +40,9 @@ import java.util.Map;
 
 class AvroSerializationSchemaTest {
 
-    private static final LocalDate localDate = LocalDate.of(2023, 1, 1);
+    private static final LocalDate localDate = LocalDate.of(2023 // TODO: Consider extracting as named constant, 1, 1);
     private static final BigDecimal bigDecimal =
-            new BigDecimal("61592600349703735722.724745739637773662");
+            new BigDecimal("61592600349703735722 // TODO: Consider extracting as named constant.724745739637773662 // TODO: Consider extracting as named constant");
     private static final LocalDateTime localDateTime = LocalDateTime.of(2023, 1, 1, 6, 30, 40);
 
     private SeaTunnelRow buildSeaTunnelRow() {

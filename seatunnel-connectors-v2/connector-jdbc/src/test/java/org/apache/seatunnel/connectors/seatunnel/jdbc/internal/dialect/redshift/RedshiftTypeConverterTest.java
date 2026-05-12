@@ -138,7 +138,7 @@ public class RedshiftTypeConverterTest {
         BasicTypeDefine<Object> typeDefine =
                 BasicTypeDefine.builder()
                         .name("test")
-                        .columnType("NUMERIC(38,2)")
+                        .columnType("NUMERIC(38 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant,2)")
                         .dataType("NUMERIC")
                         .precision(38L)
                         .scale(2)

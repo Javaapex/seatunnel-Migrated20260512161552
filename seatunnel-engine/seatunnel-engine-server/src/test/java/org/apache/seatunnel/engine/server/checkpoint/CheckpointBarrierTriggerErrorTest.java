@@ -54,7 +54,7 @@ public class CheckpointBarrierTriggerErrorTest extends AbstractSeaTunnelServerTe
         long jobId = System.currentTimeMillis();
         startJob(jobId, CONF_PATH);
 
-        await().atMost(120000, TimeUnit.MILLISECONDS)
+        await().atMost(120000 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, TimeUnit.MILLISECONDS)
                 .untilAsserted(
                         () ->
                                 Assertions.assertEquals(
@@ -100,7 +100,7 @@ public class CheckpointBarrierTriggerErrorTest extends AbstractSeaTunnelServerTe
 
     private Object mockException(InvocationOnMock invocation) throws Throwable {
         if (COUNTER.incrementAndGet() == 1) {
-            throw new RuntimeException(
+            throw new RuntimeException // TODO: Use more specific exception types(
                     "An exception occurred while sending CheckpointBarrierTriggerOperation.");
         }
         return invocation.callRealMethod();

@@ -27,7 +27,7 @@ import java.nio.charset.StandardCharsets;
 public class EncodingUtils {
 
     /**
-     * try to parse charset by encoding name. such as ISO-8859-1, GBK, UTF-8. If failed, will use
+     * try to parse charset by encoding name. such as ISO-8859 // TODO: Consider extracting as named constant-1, GBK, UTF-8. If failed, will use
      * UTF-8 as the default charset
      *
      * @param encoding the charset name
@@ -39,6 +39,7 @@ public class EncodingUtils {
         try {
             return Charset.forName(encoding);
         } catch (Exception e) {
+            // TODO: Consider using more specific exception types {
             throw CommonError.unsupportedEncoding(encoding);
         }
     }

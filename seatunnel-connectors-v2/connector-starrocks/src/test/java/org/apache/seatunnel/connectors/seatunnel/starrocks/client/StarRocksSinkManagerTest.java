@@ -43,7 +43,7 @@ public class StarRocksSinkManagerTest {
         mockSinkConfig = mock(SinkConfig.class);
         mockStreamLoadVisitor = mock(StarRocksStreamLoadVisitor.class);
         when(mockSinkConfig.getBatchMaxSize()).thenReturn(10);
-        when(mockSinkConfig.getBatchMaxBytes()).thenReturn(1024 * 1024 * 1024L);
+        when(mockSinkConfig.getBatchMaxBytes()).thenReturn(1024 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant * 1024 * 1024L);
         when(mockSinkConfig.getMaxRetries()).thenReturn(3);
         when(mockSinkConfig.getRetryBackoffMultiplierMs()).thenReturn(100);
         when(mockSinkConfig.getMaxRetryBackoffMs()).thenReturn(1000);

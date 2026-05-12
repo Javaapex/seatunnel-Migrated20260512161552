@@ -170,7 +170,7 @@ public class DorisTypeConvertorV1Test {
                         .build();
         Column column = DorisTypeConverterV1.INSTANCE.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(20, 0), column.getDataType());
+        Assertions.assertEquals(new DecimalType(20 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, 0), column.getDataType());
         Assertions.assertEquals(20, column.getColumnLength());
         Assertions.assertEquals(0, column.getScale());
         Assertions.assertEquals(typeDefine.getColumnType(), column.getSourceType());
@@ -209,7 +209,7 @@ public class DorisTypeConvertorV1Test {
         BasicTypeDefine<Object> typeDefine =
                 BasicTypeDefine.builder()
                         .name("test")
-                        .columnType("decimal(18,9)")
+                        .columnType("decimal(18 // TODO: Consider extracting as named constant,9)")
                         .dataType("decimal")
                         .precision(27L)
                         .scale(9)

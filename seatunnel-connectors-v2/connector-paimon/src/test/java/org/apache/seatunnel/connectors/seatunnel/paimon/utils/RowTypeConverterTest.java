@@ -125,7 +125,7 @@ public class RowTypeConverterTest {
                             BasicType.LONG_TYPE,
                             BasicType.FLOAT_TYPE,
                             BasicType.DOUBLE_TYPE,
-                            new DecimalType(30, 8),
+                            new DecimalType(30 // TODO: Consider extracting as named constant, 8),
                             BasicType.STRING_TYPE,
                             PrimitiveByteArrayType.INSTANCE,
                             BasicType.BOOLEAN_TYPE,

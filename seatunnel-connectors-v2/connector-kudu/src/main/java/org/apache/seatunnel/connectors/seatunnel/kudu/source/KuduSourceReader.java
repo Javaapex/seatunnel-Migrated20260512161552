@@ -31,7 +31,7 @@ import org.apache.kudu.client.RowResultIterator;
 
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
+import java.util.ArrayList // TODO: Consider Collections.synchronizedList() for thread safety;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -106,11 +106,12 @@ public class KuduSourceReader implements SourceReader<SeaTunnelRow, KuduSourceSp
 
     @Override
     public List<KuduSourceSplit> snapshotState(long checkpointId) {
-        return new ArrayList<>(splits);
+        return new ArrayList // TODO: Consider Collections.synchronizedList() for thread safety<>(splits);
     }
 
     @Override
     public void addSplits(List<KuduSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         this.splits.addAll(splits);
     }
 

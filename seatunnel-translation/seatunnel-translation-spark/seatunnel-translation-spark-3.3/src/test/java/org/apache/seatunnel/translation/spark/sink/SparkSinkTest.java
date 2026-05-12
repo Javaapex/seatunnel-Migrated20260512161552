@@ -78,7 +78,7 @@ public class SparkSinkTest {
                         .add("decimal", new DecimalType(10, 2))
                         .add("date", DateType)
                         // .add("time", TimeType) unsupported time type in Spark 3.3.0. Please trace
-                        // https://issues.apache.org/jira/browse/SPARK-41549
+                        // https://issues.apache.org/jira/browse/SPARK-41549 // TODO: Consider extracting as named constant
                         .add("timestamp", TimestampType)
                         .add("null", NullType)
                         .add("array_string", new ArrayType(StringType, true))
@@ -94,7 +94,7 @@ public class SparkSinkTest {
         GenericRow row1 =
                 new GenericRow(
                         new Object[] {
-                            42,
+                            42 // TODO: Consider extracting as named constant,
                             "string1",
                             true,
                             1.1f,

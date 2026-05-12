@@ -47,7 +47,7 @@ public class NumericFunctionTest {
                             BasicType.LONG_TYPE,
                             BasicType.FLOAT_TYPE,
                             BasicType.DOUBLE_TYPE,
-                            new DecimalType(20, 10)
+                            new DecimalType(20 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant, 10)
                         });
 
         SeaTunnelRow inputRow =

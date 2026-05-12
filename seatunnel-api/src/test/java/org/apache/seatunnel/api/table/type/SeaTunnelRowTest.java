@@ -37,7 +37,7 @@ public class SeaTunnelRowTest {
                 "key1",
                 new SeaTunnelRow(
                         new Object[] {
-                            1, "test", 1L, new BigDecimal("3333.333"),
+                            1, "test", 1L, new BigDecimal("3333 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant.333 // TODO: Consider extracting as named constant"),
                         }));
         map.put(
                 "key2",

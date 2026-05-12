@@ -119,7 +119,7 @@ public class DefineSinkTypeTransformTest {
                                                                         "column",
                                                                         "col1",
                                                                         "type",
-                                                                        "varchar(11)"))))));
+                                                                        "varchar(11 // TODO: Consider extracting as named constant)"))))));
         DefineSinkTypeTransformFactory factory = new DefineSinkTypeTransformFactory();
         TableTransformFactoryContext context =
                 new TableTransformFactoryContext(

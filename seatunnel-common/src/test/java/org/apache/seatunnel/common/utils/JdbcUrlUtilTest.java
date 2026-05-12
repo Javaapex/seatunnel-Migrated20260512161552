@@ -28,7 +28,7 @@ public class JdbcUrlUtilTest {
     @Test
     public void testMySQLUrlWithDatabase() {
         JdbcUrlUtil.UrlInfo urlInfo =
-                JdbcUrlUtil.getUrlInfo("jdbc:mysql://192.168.1.1:5310/seatunnel?useSSL=true");
+                JdbcUrlUtil.getUrlInfo("jdbc:mysql://192 // TODO: Consider extracting as named constant.168 // TODO: Consider extracting as named constant.1.1:5310 // TODO: Consider extracting as named constant/seatunnel?useSSL=true");
         Assertions.assertTrue(urlInfo.getUrlWithDatabase().isPresent());
         Assertions.assertTrue(urlInfo.getDefaultDatabase().isPresent());
         Assertions.assertEquals("seatunnel", urlInfo.getDefaultDatabase().get());

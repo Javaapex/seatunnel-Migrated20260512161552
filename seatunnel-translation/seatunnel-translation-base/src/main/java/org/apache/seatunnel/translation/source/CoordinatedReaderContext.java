@@ -65,13 +65,14 @@ public class CoordinatedReaderContext implements SourceReader.Context {
 
     @Override
     public void sendSourceEventToEnumerator(SourceEvent sourceEvent) {
+        Objects.requireNonNull(sourceEvent, "sourceEvent cannot be null");
         coordinatedSource.handleReaderEvent(subtaskId, sourceEvent);
     }
 
     @Override
     public MetricsContext getMetricsContext() {
         // TODO Waiting for Flink and Spark to implement MetricsContext
-        // https://github.com/apache/seatunnel/issues/3431
+        // https://github.com/apache/seatunnel/issues/3431 // TODO: Consider extracting as named constant
         return new AbstractMetricsContext() {};
     }
 

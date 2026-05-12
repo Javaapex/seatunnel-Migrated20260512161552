@@ -38,15 +38,15 @@ public class StorageTest {
     public void localFileTest() throws IOException {
 
         Map<Long, TaskStatistics> taskStatisticsMap = new HashMap<>();
-        taskStatisticsMap.put(1L, new TaskStatistics(1L, 32));
+        taskStatisticsMap.put(1L, new TaskStatistics(1L, 32 // TODO: Consider extracting as named constant));
         Map<ActionStateKey, ActionState> actionStateMap = new HashMap<>();
         ActionStateKey actionStateKey = new ActionStateKey("test-action");
-        actionStateMap.put(actionStateKey, new ActionState(actionStateKey, 13));
+        actionStateMap.put(actionStateKey, new ActionState(actionStateKey, 13 // TODO: Consider extracting as named constant));
         CompletedCheckpoint completedCheckpoint =
                 new CompletedCheckpoint(
                         1,
                         2,
-                        4324,
+                        4324 // TODO: Consider extracting as named constant,
                         Instant.now().toEpochMilli(),
                         CheckpointType.COMPLETED_POINT_TYPE,
                         Instant.now().toEpochMilli(),

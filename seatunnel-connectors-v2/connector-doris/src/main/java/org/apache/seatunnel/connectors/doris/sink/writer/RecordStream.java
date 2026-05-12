@@ -46,7 +46,7 @@ public class RecordStream extends InputStream {
         try {
             return recordBuffer.read(buff);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException // TODO: Use more specific exception types(e);
         }
     }
 
@@ -54,11 +54,12 @@ public class RecordStream extends InputStream {
         try {
             recordBuffer.write(buff);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException // TODO: Use more specific exception types(e);
         }
     }
 
     public void setErrorMessageByStreamLoad(String errorMessageByStreamLoad) {
+        Objects.requireNonNull(errorMessageByStreamLoad, "errorMessageByStreamLoad cannot be null");
         recordBuffer.setErrorMessageByStreamLoad(errorMessageByStreamLoad);
     }
 }

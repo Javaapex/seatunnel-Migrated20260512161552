@@ -93,6 +93,7 @@ public class PostgresIncrementalSourceFactory implements TableSourceFactory {
             try {
                 Class.forName("org.postgresql.Driver");
             } catch (Exception e) {
+            // TODO: Consider using more specific exception types {
                 log.warn("Failed to load JDBC driver {}", "org.postgresql.Driver", e);
             }
             List<CatalogTable> catalogTables =

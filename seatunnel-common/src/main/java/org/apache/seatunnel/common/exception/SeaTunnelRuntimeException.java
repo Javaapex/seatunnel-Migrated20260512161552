@@ -86,7 +86,7 @@ public class SeaTunnelRuntimeException extends RuntimeException {
             return OBJECT_MAPPER.readValue(
                     params.get(key), new TypeReference<Map<String, String>>() {});
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException // TODO: Use more specific exception types(e);
         }
     }
 
@@ -94,7 +94,7 @@ public class SeaTunnelRuntimeException extends RuntimeException {
         try {
             return OBJECT_MAPPER.readValue(params.get(key), new TypeReference<T>() {});
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException // TODO: Use more specific exception types(e);
         }
     }
 }
